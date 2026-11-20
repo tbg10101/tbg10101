@@ -97,21 +97,24 @@ any check or code assumes one. As long as the task needs and no longer: a simple
 objective gets a short design. Don't over-design.
 
 1. Spawn `tackle-designer` with the definition and project config. It researches
-   and writes `<run>/design.md`. Writes nothing else, so it may run while another
-   run holds the working tree or the editor.
-2. Spawn `tackle-review-design` on the document. `reviewers_skip` doesn't apply
-   here.
+   and writes two files, and nothing else, so it may run while another run holds
+   the working tree or the editor:
+   - `<run>/design.md` — the spec, for the implementor and reviewers.
+   - `<run>/design-summary.md` — a greatly simplified version for the user.
+2. Spawn `tackle-review-design` on both. `reviewers_skip` doesn't apply here.
 3. Loop until no `must-fix` remains and rebuttals are accepted.
    - **Cap: 3 rounds**, then escalate what's left.
    - Batching and re-check rules as phase 4 steps 4–5.
-4. **GATE:** send `design.md` with a short summary. The user approves or sends
-   it back.
-   - Sent back → designer revises → design reviewer on the revision → this gate.
+4. **GATE:** send `design-summary.md` as a file, naming `design.md` for anyone
+   wanting depth. The user approves or sends it back.
+   - Sent back → designer revises both → design reviewer on the revision → this
+     gate.
    - A change to the definition → phase 1 gate first.
 5. Once approved, and just before phase 2 starts, move it to
    `<design_path>/<slug>.md`, with this header, and link it from the task
    definition (`task-backends.md`). It lands in the run's one commit. Don't move
-   it while another run holds the working tree.
+   it while another run holds the working tree. The summary stays in the run
+   folder.
 
    - **Task:** <link to the card or task file>
    - **Approved:** <date>

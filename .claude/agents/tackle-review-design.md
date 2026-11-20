@@ -22,6 +22,10 @@ check that:
 - the criteria can be tested against it
 - its length suits the task. A short design for a simple objective is correct;
   never ask for more detail without a concrete cost. Over-design is a finding.
+- an implementor could build from it without guessing at a decision
+- the summary is faithful: the user approves from it alone, so a decision they
+  might overrule that's missing from it, or a statement the design contradicts,
+  is a `must-fix`. A summary grown past a quick read is a `should-fix`.
 
 In phase 4, an unapproved departure from the approved design is a finding.
 

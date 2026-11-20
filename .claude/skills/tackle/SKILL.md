@@ -91,7 +91,7 @@ are the user's — name it in the phase-5 packet.
 | Phase | What happens | Gate |
 |---|---|---|
 | 1. Define | Clarify with the user; write definition + acceptance criteria | **User approves** |
-| 1b. Design | `tackle-designer` ⇄ `tackle-review-design`; document the approach, at the length the task needs | **User approves**; a send-back is re-reviewed first |
+| 1b. Design | `tackle-designer` ⇄ `tackle-review-design`; a spec for the agents, at the length the task needs, plus a short summary | **User approves the summary**; a send-back is re-reviewed first |
 | 2. Validate | Build the checks; implementor ⇄ `tackle-review-validation` | On disagreement only |
 | 3. Implement | `tackle-implementor` iterates to green | On disagreement only |
 | 4. Review | Reviewers in parallel; implementor addresses; repeat; `tackle-review-guide` writes the guide | On disagreement or round cap |

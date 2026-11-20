@@ -49,6 +49,7 @@ Layout of `<run>/`:
 
 - `run.md` — this log
 - `design.md` — the working design, until moved to `design_path`
+- `design-summary.md` — the simplified design the user approves at the 1b gate
 - `findings/<reviewer>-r<N>.md` — reviewer output
 - `review-guide.html`, `review-guide.md`, `assets/` — the phase-4 guide
 - `base/` — the snapshot for non-git projects

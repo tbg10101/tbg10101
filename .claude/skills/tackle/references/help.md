@@ -21,7 +21,7 @@ screen. Show real config values if `.claude/tackle.md` exists; say so if not.
 **Phases** — three gates, marked
 
 1. **Define** — clarify, write acceptance criteria, pick the branch → **you approve**
-1b. **Design** — research the approach, document choices and why, design review → **you approve**
+1b. **Design** — research the approach, document it for the agents, design review → **you approve** a short summary
 2. **Validate** — build the checks, confirm they fail for the right reason, review them
 3. **Implement** — iterate until validation passes
 4. **Review** — 4 reviewers in parallel, findings addressed, re-validated; review guide written
