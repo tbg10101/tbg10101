@@ -11,8 +11,20 @@
      `written_at` is under 10 minutes old. `five_hour` → 5-hour, `seven_day`
      → weekly; `resets_at`.
   3. Neither → say the limit can't be read, and carry on.
-  - At or over the cap → don't spawn. Write the run log, stop, and tell the
-    user when the window resets. Caps (% used):
+  - At or over the cap, or told the usage limit is reached → don't spawn.
+    Write the run log, schedule the resume, then stop. Schedule first when told
+    the limit is reached; the grace allowance is short.
+    - `CronCreate` (deferred; load with ToolSearch), `recurring: false`,
+      pinned to a few minutes after the latest `resetsAt` among the windows at
+      or over their cap, in local time. Prompt: `/tackle resume <slug>`.
+    - No reset time readable → schedule 5 hours out and say so.
+    - Session-only: it fires only while this session is open and idle. Running
+      subagents aren't paused by it; note them in the run log.
+    - Log the job id and the fire time CronCreate returns; tell the user both.
+    - A resume started by hand first deletes any pending resume job
+      (`CronList`, `CronDelete`).
+
+    Caps (% used):
 
     | Spawn | 5-hour | weekly |
     |---|---|---|
